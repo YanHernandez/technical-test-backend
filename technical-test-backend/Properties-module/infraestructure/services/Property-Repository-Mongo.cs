@@ -149,10 +149,8 @@ public class PropertyMongoService : PropertyGateway
             imagePhotoOwner.IdImage
         );
         await _ownersCollection.InsertOneAsync(newOwner);
-        _logger.LogInformation($"Owner created with ID: {newOwner.IdOwner}");
 
         var image = await _imageSaveUseCase.Invoke(createPrpertyDto.File);
-        _logger.LogInformation($"Image created with ID: {image.IdImage}");
 
         PropertyModel newProperty = PropertyMap.CreateToModel(
             createPrpertyDto,
@@ -160,8 +158,6 @@ public class PropertyMongoService : PropertyGateway
             image.IdImage
         );
         await _protertiesCollection.InsertOneAsync(newProperty);
-
-        _logger.LogInformation($"Property created with ID: {newProperty.IdProperty}");
 
         return newProperty.IdProperty;
     }
@@ -194,12 +190,8 @@ public class PropertyMongoService : PropertyGateway
 
     public override async Task<PaginatedResponse<Property>> GetAll(PropertyFilter filter)
     {
-        _logger.LogInformation("Executing filtered property query with pagination");
-
-        // Construir el filtro de MongoDB usando BsonDocument directamente
         var matchFilter = new BsonDocument();
 
-        // Aplicar filtros
         if (!string.IsNullOrWhiteSpace(filter.Name))
         {
             matchFilter.Add(
@@ -216,14 +208,6 @@ public class PropertyMongoService : PropertyGateway
             );
         }
 
-        if (!string.IsNullOrWhiteSpace(filter.CodeInternal))
-        {
-            matchFilter.Add(
-                "CodeInternal",
-                new BsonDocument("$regex", new BsonRegularExpression(filter.CodeInternal, "i"))
-            );
-        }
-
         if (filter.MinPrice.HasValue || filter.MaxPrice.HasValue)
         {
             var priceFilter = new BsonDocument();
@@ -234,17 +218,6 @@ public class PropertyMongoService : PropertyGateway
             matchFilter.Add("Price", priceFilter);
         }
 
-        if (filter.MinYear.HasValue || filter.MaxYear.HasValue)
-        {
-            var yearFilter = new BsonDocument();
-            if (filter.MinYear.HasValue)
-                yearFilter.Add("$gte", filter.MinYear.Value);
-            if (filter.MaxYear.HasValue)
-                yearFilter.Add("$lte", filter.MaxYear.Value);
-            matchFilter.Add("Year", yearFilter);
-        }
-
-        // Construir el pipeline de agregación con filtros
         var pipeline = new List<BsonDocument>();
 
         if (matchFilter.ElementCount > 0)
@@ -330,33 +303,20 @@ public class PropertyMongoService : PropertyGateway
             }
         );
 
-        // Agregar ordenamiento si se especifica
-        if (!string.IsNullOrWhiteSpace(filter.SortBy))
-        {
-            var sortDirection = filter.SortDirection.ToLower() == "desc" ? -1 : 1;
-            pipeline.Add(new BsonDocument("$sort", new BsonDocument(filter.SortBy, sortDirection)));
-        }
-
-        // Contar total de documentos antes de la paginación
         var countPipeline = new List<BsonDocument>(pipeline);
         countPipeline.Add(new BsonDocument("$count", "total"));
 
         var countResult = await _protertiesCollection
             .Aggregate<BsonDocument>(countPipeline)
             .FirstOrDefaultAsync();
+
         long totalCount = countResult != null ? countResult["total"].ToInt64() : 0;
 
-        // Agregar paginación
-        pipeline.Add(new BsonDocument("$skip", filter.Skip));
+        pipeline.Add(new BsonDocument("$skip", (filter.PageNumber - 1) * filter.PageSize));
         pipeline.Add(new BsonDocument("$limit", filter.PageSize));
 
-        // Ejecutar la consulta
         var result = await _protertiesCollection.Aggregate<PropertyModel>(pipeline).ToListAsync();
         var properties = result.Select(p => PropertyMap.ToEntity(p)).ToList();
-
-        _logger.LogInformation(
-            $"Found {totalCount} properties matching filters, returning page {filter.PageNumber}"
-        );
 
         return new PaginatedResponse<Property>(
             properties,

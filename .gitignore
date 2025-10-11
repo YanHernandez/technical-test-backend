@@ -315,3 +315,8 @@ secrets.json
 Images/
 Bukets/
 uploads/
+
+
+/.config
+/.github
+/.vscode

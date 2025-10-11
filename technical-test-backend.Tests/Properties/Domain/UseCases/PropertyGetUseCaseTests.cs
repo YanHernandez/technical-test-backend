@@ -30,15 +30,20 @@ public class PropertyGetUseCaseTests
             "123 Test St",
             100000,
             "PROP001",
+            "Test Description",
             2023,
-            new Owner("owner123", "John Doe", "456 Owner St",
+            200,
+            new Owner(
+                "owner123",
+                "John Doe",
+                "456 Owner St",
                 new Image("img123", "owner.jpg", true),
-                new DateTime(1990, 1, 1)),
+                new DateTime(1990, 1, 1)
+            ),
             new Image("img456", "property.jpg", true)
         );
 
-        _propertyGatewayMock.Setup(x => x.Get(propertyId))
-            .ReturnsAsync(expectedProperty);
+        _propertyGatewayMock.Setup(x => x.Get(propertyId)).ReturnsAsync(expectedProperty);
 
         // Act
         var result = await _useCase.Invoke(propertyId);
@@ -51,7 +56,7 @@ public class PropertyGetUseCaseTests
         result.Price.Should().Be(100000);
         result.CodeInternal.Should().Be("PROP001");
         result.Year.Should().Be(2023);
-        
+
         _propertyGatewayMock.Verify(x => x.Get(propertyId), Times.Once);
     }
 
@@ -61,15 +66,25 @@ public class PropertyGetUseCaseTests
         // Arrange
         var propertyId = "507f1f77bcf86cd799439012";
         var property = new Property(
-            propertyId, "Another Property", "456 Other St", 200000, "PROP002", 2024,
-            new Owner("owner456", "Jane Smith", "789 Owner Ave",
+            propertyId,
+            "Another Property",
+            "456 Other St",
+            200000,
+            "PROP002",
+            "Test Description",
+            2024,
+            200,
+            new Owner(
+                "owner456",
+                "Jane Smith",
+                "789 Owner Ave",
                 new Image("img789", "jane.jpg", true),
-                new DateTime(1985, 5, 15)),
+                new DateTime(1985, 5, 15)
+            ),
             new Image("img101", "prop2.jpg", true)
         );
 
-        _propertyGatewayMock.Setup(x => x.Get(propertyId))
-            .ReturnsAsync(property);
+        _propertyGatewayMock.Setup(x => x.Get(propertyId)).ReturnsAsync(property);
 
         // Act
         var result = await _useCase.Invoke(propertyId);
@@ -87,15 +102,25 @@ public class PropertyGetUseCaseTests
         var propertyId = "507f1f77bcf86cd799439011";
         var ownerBirthday = new DateTime(1990, 1, 1);
         var property = new Property(
-            propertyId, "Property", "Address", 100000, "CODE", 2023,
-            new Owner("owner123", "John Doe", "Owner Address",
+            propertyId,
+            "Property",
+            "Address",
+            100000,
+            "Test Description",
+            "PROP001",
+            2023,
+            200,
+            new Owner(
+                "owner123",
+                "John Doe",
+                "Owner Address",
                 new Image("img123", "owner.jpg", true),
-                ownerBirthday),
+                ownerBirthday
+            ),
             new Image("img456", "property.jpg", true)
         );
 
-        _propertyGatewayMock.Setup(x => x.Get(propertyId))
-            .ReturnsAsync(property);
+        _propertyGatewayMock.Setup(x => x.Get(propertyId)).ReturnsAsync(property);
 
         // Act
         var result = await _useCase.Invoke(propertyId);
@@ -114,15 +139,25 @@ public class PropertyGetUseCaseTests
         // Arrange
         var propertyId = "507f1f77bcf86cd799439011";
         var property = new Property(
-            propertyId, "Property", "Address", 100000, "CODE", 2023,
-            new Owner("owner123", "Owner", "Owner Address",
+            propertyId,
+            "Property",
+            "Address",
+            100000,
+            "Test Description",
+            "PROP001",
+            2023,
+            200,
+            new Owner(
+                "owner123",
+                "Owner",
+                "Owner Address",
                 new Image("img123", "owner.jpg", true),
-                DateTime.Now),
+                DateTime.Now
+            ),
             new Image("img456", "property.jpg", true)
         );
 
-        _propertyGatewayMock.Setup(x => x.Get(propertyId))
-            .ReturnsAsync(property);
+        _propertyGatewayMock.Setup(x => x.Get(propertyId)).ReturnsAsync(property);
 
         // Act
         var result = await _useCase.Invoke(propertyId);
@@ -140,15 +175,25 @@ public class PropertyGetUseCaseTests
         // Arrange
         var propertyId = "507f1f77bcf86cd799439011";
         var property = new Property(
-            propertyId, "Property", "Address", 100000, "CODE", 2023,
-            new Owner("owner123", "Owner", "Owner Address",
+            propertyId,
+            "Property",
+            "Address",
+            100000,
+            "Test Description",
+            "PROP001",
+            2023,
+            200,
+            new Owner(
+                "owner123",
+                "Owner",
+                "Owner Address",
                 new Image("img123", "owner.jpg", true),
-                DateTime.Now),
+                DateTime.Now
+            ),
             new Image("img456", "property.jpg", true)
         );
 
-        _propertyGatewayMock.Setup(x => x.Get(propertyId))
-            .ReturnsAsync(property);
+        _propertyGatewayMock.Setup(x => x.Get(propertyId)).ReturnsAsync(property);
 
         // Act
         var result1 = await _useCase.Invoke(propertyId);

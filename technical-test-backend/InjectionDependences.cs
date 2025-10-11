@@ -1,6 +1,7 @@
 using Module.Images;
 using Module.Properties;
 using Module.PropertiesTrace;
+using Module.Seeds;
 using technical_test_backend.Common;
 
 public class InjectionDependences
@@ -12,6 +13,7 @@ public class InjectionDependences
         services.AddAutoMapper(typeof(OwnerProfile).Assembly);
         services.AddAutoMapper(typeof(PropertyTraceProfile).Assembly);
         services.AddAutoMapper(typeof(ImageProfile).Assembly);
+        services.AddAutoMapper(typeof(SeedProfile).Assembly);
 
         services.AddScoped<IResponseService, ResponseService>();
 
@@ -31,6 +33,7 @@ public class InjectionDependences
         // UseCases Buket
         services.AddScoped<BuketSaveUseCase>();
         services.AddScoped<BuketDeleteUseCase>();
+        services.AddScoped<BuketGetUseCase>();
         services.AddScoped<BuketGateway, BuketLocalService>();
 
         // UseCases Property Trace
@@ -39,5 +42,9 @@ public class InjectionDependences
         services.AddScoped<PropertyTraceUpdateUseCase>();
         services.AddScoped<PropertyTraceDeleteUseCase>();
         services.AddScoped<PropertyTraceGateway, PropertyTraceMongoService>();
+
+        // UseCases Seeds
+        services.AddScoped<SeedGenerateUseCase>();
+        services.AddScoped<SeedGateway, SeedService>();
     }
 }

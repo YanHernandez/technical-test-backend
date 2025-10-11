@@ -31,14 +31,8 @@ public class PropertyFilterTests
             Address = address,
             MinPrice = minPrice,
             MaxPrice = maxPrice,
-            MinYear = minYear,
-            MaxYear = maxYear,
-            CodeInternal = codeInternal,
             PageNumber = pageNumber,
             PageSize = pageSize,
-            Skip = skip,
-            SortBy = sortBy,
-            SortDirection = sortDirection,
         };
 
         // Assert
@@ -47,14 +41,8 @@ public class PropertyFilterTests
         filter.Address.Should().Be(address);
         filter.MinPrice.Should().Be(minPrice);
         filter.MaxPrice.Should().Be(maxPrice);
-        filter.MinYear.Should().Be(minYear);
-        filter.MaxYear.Should().Be(maxYear);
-        filter.CodeInternal.Should().Be(codeInternal);
         filter.PageNumber.Should().Be(pageNumber);
         filter.PageSize.Should().Be(pageSize);
-        filter.Skip.Should().Be(skip);
-        filter.SortBy.Should().Be(sortBy);
-        filter.SortDirection.Should().Be(sortDirection);
     }
 
     [Test]
@@ -73,14 +61,8 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = pageNumber,
             PageSize = pageSize,
-            Skip = skip,
-            SortBy = null,
-            SortDirection = sortDirection,
         };
 
         // Assert
@@ -89,10 +71,6 @@ public class PropertyFilterTests
         filter.Address.Should().BeNull();
         filter.MinPrice.Should().BeNull();
         filter.MaxPrice.Should().BeNull();
-        filter.MinYear.Should().BeNull();
-        filter.MaxYear.Should().BeNull();
-        filter.CodeInternal.Should().BeNull();
-        filter.SortBy.Should().BeNull();
     }
 
     [Test]
@@ -108,20 +86,12 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = "Price",
-            SortDirection = sortDirection,
         };
 
         // Assert
         filter.Should().NotBeNull();
-        filter.SortDirection.Should().Be("desc");
-        filter.SortBy.Should().Be("Price");
     }
 
     [Test]
@@ -139,21 +109,14 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = pageNumber,
             PageSize = pageSize,
-            Skip = skip,
-            SortBy = "Price",
-            SortDirection = "asc",
         };
 
         // Assert
         filter.Should().NotBeNull();
         filter.PageNumber.Should().Be(pageNumber);
         filter.PageSize.Should().Be(pageSize);
-        filter.Skip.Should().Be(skip);
     }
 
     [Test]
@@ -170,20 +133,10 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
-            PageNumber = 1,
-            PageSize = 10,
-            Skip = 0,
-            SortBy = sortBy,
-            SortDirection = sortDirection,
         };
 
         // Assert
         filter.Should().NotBeNull();
-        filter.SortBy.Should().Be(sortBy);
-        filter.SortDirection.Should().Be(sortDirection);
     }
 
     [Test]
@@ -200,14 +153,8 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = minPrice,
             MaxPrice = maxPrice,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = "Price",
-            SortDirection = "asc",
         };
 
         // Assert
@@ -230,20 +177,12 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = minYear,
-            MaxYear = maxYear,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = "Year",
-            SortDirection = "asc",
         };
 
         // Assert
         filter.Should().NotBeNull();
-        filter.MinYear.Should().Be(minYear);
-        filter.MaxYear.Should().Be(maxYear);
     }
 
     [Test]
@@ -259,19 +198,12 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = codeInternal,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = "CodeInternal",
-            SortDirection = "asc",
         };
 
         // Assert
         filter.Should().NotBeNull();
-        filter.CodeInternal.Should().Be(codeInternal);
     }
 
     [Test]
@@ -284,14 +216,8 @@ public class PropertyFilterTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = "Name",
-            SortDirection = "asc",
         };
 
         // Act

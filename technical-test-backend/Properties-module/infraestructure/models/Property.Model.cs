@@ -1,8 +1,8 @@
+using System.ComponentModel.DataAnnotations;
 using Module.Images;
+using Module.PropertiesTrace;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-using System.ComponentModel.DataAnnotations;
-using Module.PropertiesTrace;
 
 namespace Module.Properties;
 
@@ -32,6 +32,14 @@ public class PropertyModel
     [Required(ErrorMessage = "Year is required")]
     [Range(1800, 9999, ErrorMessage = "Year must be between 1800 and 9999")]
     public int Year { get; set; }
+
+    [Required(ErrorMessage = "Description is required")]
+    [StringLength(500, ErrorMessage = "Description cannot be longer than 500 characters")]
+    public string Description { get; set; } = null!;
+
+    [Required(ErrorMessage = "Square feet is required")]
+    [Range(0, double.MaxValue, ErrorMessage = "Square feet must be greater than or equal to 0")]
+    public decimal SqFt { get; set; }
 
     // Owner relationship
     [BsonRepresentation(BsonType.ObjectId)]

@@ -14,6 +14,8 @@ public class PropertyMap
             Price = property.Price,
             CodeInternal = property.CodeInternal,
             Year = property.Year,
+            Description = property.Description,
+            SqFt = property.SqFt,
             Owner = OwnerMap.EntityToModel(property.Owner),
         };
     }
@@ -26,13 +28,19 @@ public class PropertyMap
             propertyModel.Address,
             propertyModel.Price,
             propertyModel.CodeInternal,
+            propertyModel.Description,
             propertyModel.Year,
+            propertyModel.SqFt,
             OwnerMap.ModelToEntity(propertyModel.Owner),
             ImageMap.ModelToEntity(propertyModel.Image)
         );
     }
-    
-    public static PropertyModel CreateToModel(CreateProperty propertyDto, string ownerId, string imageId)
+
+    public static PropertyModel CreateToModel(
+        CreateProperty propertyDto,
+        string ownerId,
+        string imageId
+    )
     {
         return new PropertyModel
         {
@@ -40,9 +48,11 @@ public class PropertyMap
             Address = propertyDto.Address,
             Price = propertyDto.Price,
             CodeInternal = propertyDto.CodeInternal,
+            Description = propertyDto.Description,
             Year = propertyDto.Year,
+            SqFt = propertyDto.SqFt,
             OwnerId = ownerId,
-            ImageId = imageId
+            ImageId = imageId,
         };
     }
 }

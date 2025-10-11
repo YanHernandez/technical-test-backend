@@ -66,14 +66,8 @@ public class PropertyControllerTests
             Address = null,
             MinPrice = 50000,
             MaxPrice = 150000,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = null,
-            SortDirection = "asc",
         };
         var properties = new List<Property>
         {
@@ -83,7 +77,9 @@ public class PropertyControllerTests
                 "Address",
                 100000,
                 "CODE",
+                "Description",
                 2023,
+                200,
                 new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
                 new Image("i2", "p.jpg", true)
             ),
@@ -99,7 +95,12 @@ public class PropertyControllerTests
             Year = 2023,
             ImageUrl = "https://bucket.com/property.jpg",
         };
-        var paginatedResponseDto = new PaginatedResponse<PropertyDto>(new List<PropertyDto> { propertyDto }, 1, 1, 10);
+        var paginatedResponseDto = new PaginatedResponse<PropertyDto>(
+            new List<PropertyDto> { propertyDto },
+            1,
+            1,
+            10
+        );
         var expectedResponse = new ActionResult<ApiResponse<PaginatedResponse<PropertyDto>>>(
             new OkObjectResult(new ApiResponse<PaginatedResponse<PropertyDto>>())
         );
@@ -119,7 +120,10 @@ public class PropertyControllerTests
         _mapperMock.Verify(x => x.Map<PropertyFilter>(filterDto), Times.Once);
         _propertyGetAllUseCaseMock.Verify(x => x.Invoke(filter), Times.Once);
         _mapperMock.Verify(x => x.Map<PropertyDto>(It.IsAny<Property>()), Times.Once);
-        _responseServiceMock.Verify(x => x.Ok(It.IsAny<PaginatedResponse<PropertyDto>>(), It.IsAny<string>()), Times.Once);
+        _responseServiceMock.Verify(
+            x => x.Ok(It.IsAny<PaginatedResponse<PropertyDto>>(), It.IsAny<string>()),
+            Times.Once
+        );
     }
 
     [Test]
@@ -133,7 +137,9 @@ public class PropertyControllerTests
             "Address",
             100000,
             "CODE",
+            "Description",
             2023,
+            200,
             new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
             new Image("i2", "p.jpg", true)
         );
@@ -188,6 +194,7 @@ public class PropertyControllerTests
             Price = 100000,
             CodeInternal = "CODE",
             Year = 2023,
+            Description = "Description",
             Owner = new CreateOwner
             {
                 Name = "Owner",
@@ -202,7 +209,9 @@ public class PropertyControllerTests
             "New Address",
             100000,
             "CODE",
+            "Description",
             2023,
+            200,
             new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
             new Image("i2", "p.jpg", true)
         );
@@ -252,6 +261,7 @@ public class PropertyControllerTests
             Price = 150000,
             CodeInternal = "UPDATED",
             Year = 2024,
+            Description = "Description",
         };
 
         var updateProperty = new UpdateProperty
@@ -275,7 +285,9 @@ public class PropertyControllerTests
             "Address",
             100000,
             "CODE",
+            "Description",
             2023,
+            200,
             new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
             new Image("i2", "p.jpg", true)
         );
@@ -314,6 +326,7 @@ public class PropertyControllerTests
             Price = 150000,
             CodeInternal = "UPDATED",
             Year = 2024,
+            Description = "Description",
         };
 
         _propertyGetUseCaseMock.Setup(x => x.Invoke(propertyId)).ReturnsAsync((Property)null!);
@@ -342,7 +355,9 @@ public class PropertyControllerTests
             "Address",
             100000,
             "CODE",
+            "Description",
             2023,
+            200,
             new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
             new Image("i2", "p.jpg", true)
         );

@@ -469,14 +469,8 @@ public class PropertyMongoServiceTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = null,
-            SortDirection = "asc",
         };
 
         var propertyModel = new PropertyModel

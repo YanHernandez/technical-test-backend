@@ -14,7 +14,18 @@ public class PropertyMapTests
         var photo = new Image("img1", "/images/owner.jpg", true);
         var owner = new Owner("owner1", "John Doe", "123 Main St", photo, DateTime.Now);
         var propertyImage = new Image("img2", "/images/house.jpg", true);
-        var property = new Property("prop1", "Beautiful House", "456 Oak Ave", 250000m, "PROP001", 2020, owner, propertyImage);
+        var property = new Property(
+            "prop1",
+            "Beautiful House",
+            "456 Oak Ave",
+            250000m,
+            "PROP001",
+            "Description 1",
+            2020,
+            200,
+            owner,
+            propertyImage
+        );
 
         // Act
         var result = PropertyMap.ToModel(property);
@@ -35,16 +46,26 @@ public class PropertyMapTests
     public void ToEntity_WithValidPropertyModel_ShouldReturnProperty()
     {
         // Arrange
-        var photoModel = new ImageModel { IdImage = "img1", File = "/images/owner.jpg", Enabled = true };
+        var photoModel = new ImageModel
+        {
+            IdImage = "img1",
+            File = "/images/owner.jpg",
+            Enabled = true,
+        };
         var ownerModel = new OwnerModel
         {
             IdOwner = "owner1",
             Name = "John Doe",
             Address = "123 Main St",
             Photo = photoModel,
-            Birthday = DateTime.Now
+            Birthday = DateTime.Now,
         };
-        var imageModel = new ImageModel { IdImage = "img2", File = "/images/house.jpg", Enabled = true };
+        var imageModel = new ImageModel
+        {
+            IdImage = "img2",
+            File = "/images/house.jpg",
+            Enabled = true,
+        };
         var propertyModel = new PropertyModel
         {
             IdProperty = "prop1",
@@ -54,7 +75,7 @@ public class PropertyMapTests
             CodeInternal = "PROP001",
             Year = 2020,
             Owner = ownerModel,
-            Image = imageModel
+            Image = imageModel,
         };
 
         // Act
@@ -76,16 +97,26 @@ public class PropertyMapTests
     public void ToEntity_WithNullIdProperty_ShouldReturnPropertyWithEmptyId()
     {
         // Arrange
-        var photoModel = new ImageModel { IdImage = "img1", File = "/images/owner.jpg", Enabled = true };
+        var photoModel = new ImageModel
+        {
+            IdImage = "img1",
+            File = "/images/owner.jpg",
+            Enabled = true,
+        };
         var ownerModel = new OwnerModel
         {
             IdOwner = "owner1",
             Name = "John Doe",
             Address = "123 Main St",
             Photo = photoModel,
-            Birthday = DateTime.Now
+            Birthday = DateTime.Now,
         };
-        var imageModel = new ImageModel { IdImage = "img2", File = "/images/house.jpg", Enabled = true };
+        var imageModel = new ImageModel
+        {
+            IdImage = "img2",
+            File = "/images/house.jpg",
+            Enabled = true,
+        };
         var propertyModel = new PropertyModel
         {
             IdProperty = null!,
@@ -95,7 +126,7 @@ public class PropertyMapTests
             CodeInternal = "CODE1",
             Year = 2020,
             Owner = ownerModel,
-            Image = imageModel
+            Image = imageModel,
         };
 
         // Act
@@ -117,7 +148,7 @@ public class PropertyMapTests
             Address = "789 Elm St",
             Price = 180000m,
             CodeInternal = "PROP002",
-            Year = 2022
+            Year = 2022,
         };
         var ownerId = "507f1f77bcf86cd799439011";
         var imageId = "507f1f77bcf86cd799439012";
@@ -143,7 +174,18 @@ public class PropertyMapTests
         var photo = new Image("img1", "/images/owner.jpg", true);
         var owner = new Owner("owner1", "John Doe", "123 Main St", photo, DateTime.Now);
         var propertyImage = new Image("img2", "/images/house.jpg", true);
-        var originalProperty = new Property("prop1", "House", "Address", 100000m, "CODE1", 2020, owner, propertyImage);
+        var originalProperty = new Property(
+            "prop1",
+            "House",
+            "Address",
+            100000m,
+            "CODE1",
+            "Description 1",
+            2020,
+            200,
+            owner,
+            propertyImage
+        );
 
         // Act
         var model = PropertyMap.ToModel(originalProperty);
@@ -170,7 +212,7 @@ public class PropertyMapTests
             Address = "999 Beach Rd",
             Price = 1500000m,
             CodeInternal = "PROP003",
-            Year = 2023
+            Year = 2023,
         };
         var ownerId = "507f1f77bcf86cd799439013";
         var imageId = "507f1f77bcf86cd799439014";
@@ -192,7 +234,18 @@ public class PropertyMapTests
         var photo = new Image("img3", "/images/owner2.jpg", false);
         var owner = new Owner("owner2", "Jane Smith", "321 Pine St", photo, DateTime.Now);
         var propertyImage = new Image("img4", "/images/apartment.jpg", true);
-        var property = new Property("prop2", "Cozy Apartment", "111 Maple Dr", 150000m, "PROP004", 2019, owner, propertyImage);
+        var property = new Property(
+            "prop2",
+            "Cozy Apartment",
+            "111 Maple Dr",
+            150000m,
+            "PROP004",
+            "Description 2",
+            2019,
+            120,
+            owner,
+            propertyImage
+        );
 
         // Act
         var result = PropertyMap.ToModel(property);

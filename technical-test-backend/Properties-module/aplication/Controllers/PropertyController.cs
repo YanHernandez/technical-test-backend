@@ -37,11 +37,6 @@ public class PropertyController : ControllerBase
         _mapper = mapper;
     }
 
-    /// <summary>
-    /// Obtiene propiedades filtradas y paginadas
-    /// </summary>
-    /// <param name="filterDto">Filtros y parámetros de paginación</param>
-    /// <returns>Lista paginada de propiedades</returns>
     [HttpGet]
     public async Task<ActionResult<ApiResponse<PaginatedResponse<PropertyDto>>>> GetAll(
         [FromQuery] PropertyFilterDto filterDto

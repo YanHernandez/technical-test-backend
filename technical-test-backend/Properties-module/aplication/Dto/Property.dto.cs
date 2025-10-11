@@ -18,6 +18,12 @@ public class CreatePropertyDto
 
     [DefaultValue(2020)]
     public int Year { get; set; }
+
+    [DefaultValue("Casa en las cabañas")]
+    public string Description { get; set; } = null!;
+
+    [DefaultValue(250000000)]
+    public decimal SqFt { get; set; }
     public CreateOwnerDto Owner { get; set; } = null!;
 
     [DataType(DataType.Upload)]
@@ -38,6 +44,12 @@ public class UpdatePropertyDto
     [DefaultValue("XDF123")]
     public string CodeInternal { get; set; } = null!;
 
+    [DefaultValue("Casa en las cabañas")]
+    public string Description { get; set; } = null!;
+
+    [DefaultValue(250000000)]
+    public decimal SqFt { get; set; }
+
     [DefaultValue(2020)]
     public int Year { get; set; }
 
@@ -53,5 +65,7 @@ public class PropertyDto
     public decimal Price { get; set; }
     public string CodeInternal { get; set; } = null!;
     public int Year { get; set; }
+    public string Description { get; set; } = null!;
+    public decimal SqFt { get; set; }
     public string ImageUrl { get; set; } = null!;
 }

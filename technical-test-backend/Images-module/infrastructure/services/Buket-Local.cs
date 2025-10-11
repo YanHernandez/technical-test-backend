@@ -1,6 +1,4 @@
-
 namespace Module.Images;
-
 
 public class BuketLocalService : BuketGateway
 {
@@ -41,7 +39,7 @@ public class BuketLocalService : BuketGateway
     {
         var fileName = Path.GetFileName(path);
         var filePath = Path.Combine(_imageFolder, fileName);
-        
+
         if (File.Exists(filePath))
         {
             File.Delete(filePath);
@@ -51,5 +49,20 @@ public class BuketLocalService : BuketGateway
             throw new ArgumentException("Ruta no válida");
         }
         return Task.CompletedTask;
+    }
+
+    public override Task<byte[]> Get(string path)
+    {
+        var fileName = Path.GetFileName(path);
+        var filePath = Path.Combine(_imageFolder, fileName);
+
+        if (File.Exists(filePath))
+        {
+            return Task.FromResult(File.ReadAllBytes(filePath));
+        }
+        else
+        {
+            throw new ArgumentException("Ruta no válida");
+        }
     }
 }

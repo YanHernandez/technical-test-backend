@@ -30,14 +30,8 @@ public class PropertyGetAllUseCaseTests
             Address = null,
             MinPrice = 50000,
             MaxPrice = 150000,
-            MinYear = 2020,
-            MaxYear = 2024,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = "Name",
-            SortDirection = "asc",
         };
 
         var properties = new List<Property>
@@ -47,8 +41,10 @@ public class PropertyGetAllUseCaseTests
                 "Test Property",
                 "123 Test St",
                 100000,
+                "Description of the property",
                 "PROP001",
                 2023,
+                1200,
                 new Owner(
                     "owner1",
                     "Owner 1",
@@ -87,14 +83,8 @@ public class PropertyGetAllUseCaseTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = null,
-            SortDirection = "asc",
         };
 
         var expectedResponse = new PaginatedResponse<Property>(new List<Property>(), 0, 1, 10);
@@ -123,14 +113,8 @@ public class PropertyGetAllUseCaseTests
             Address = null,
             MinPrice = 100000,
             MaxPrice = 500000,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 20,
-            Skip = 0,
-            SortBy = "Price",
-            SortDirection = "desc",
         };
 
         var properties = new List<Property>
@@ -140,8 +124,10 @@ public class PropertyGetAllUseCaseTests
                 "Property 1",
                 "Address 1",
                 150000,
+                "Description 1",
                 "CODE1",
                 2023,
+                200,
                 new Owner("o1", "Owner 1", "OA1", new Image("i1", "o1.jpg", true), DateTime.Now),
                 new Image("i2", "p1.jpg", true)
             ),
@@ -150,8 +136,10 @@ public class PropertyGetAllUseCaseTests
                 "Property 2",
                 "Address 2",
                 250000,
-                "CODE2",
-                2024,
+                "Description 1",
+                "CODE1",
+                2023,
+                200,
                 new Owner("o2", "Owner 2", "OA2", new Image("i3", "o2.jpg", true), DateTime.Now),
                 new Image("i4", "p2.jpg", true)
             ),
@@ -174,56 +162,6 @@ public class PropertyGetAllUseCaseTests
     }
 
     [Test]
-    public async Task Invoke_WithYearRangeFilter_ShouldPassCorrectFilter()
-    {
-        // Arrange
-        var filter = new PropertyFilter()
-        {
-            Name = null,
-            Address = null,
-            MinPrice = null,
-            MaxPrice = null,
-            MinYear = 2020,
-            MaxYear = 2023,
-            CodeInternal = null,
-            PageNumber = 1,
-            PageSize = 10,
-            Skip = 0,
-            SortBy = "Year",
-            SortDirection = "asc",
-        };
-
-        var properties = new List<Property>
-        {
-            new Property(
-                "id1",
-                "Property",
-                "Address",
-                100000,
-                "CODE",
-                2021,
-                new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
-                new Image("i2", "p.jpg", true)
-            ),
-        };
-
-        var expectedResponse = new PaginatedResponse<Property>(properties, 1, 1, 10);
-
-        _propertyGatewayMock
-            .Setup(x =>
-                x.GetAll(It.Is<PropertyFilter>(f => f.MinYear == 2020 && f.MaxYear == 2023))
-            )
-            .ReturnsAsync(expectedResponse);
-
-        // Act
-        var result = await _useCase.Invoke(filter);
-
-        // Assert
-        result.Items.Should().HaveCount(1);
-        result.Items[0].Year.Should().Be(2021);
-    }
-
-    [Test]
     public async Task Invoke_WithPagination_ShouldReturnCorrectPage()
     {
         // Arrange
@@ -233,14 +171,8 @@ public class PropertyGetAllUseCaseTests
             Address = null,
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 2,
             PageSize = 5,
-            Skip = 5,
-            SortBy = null,
-            SortDirection = "asc",
         };
 
         var properties = new List<Property>
@@ -250,8 +182,10 @@ public class PropertyGetAllUseCaseTests
                 "Property 6",
                 "Address 6",
                 100000,
+                "Description",
                 "CODE6",
                 2023,
+                200,
                 new Owner("o6", "Owner 6", "OA6", new Image("i11", "o6.jpg", true), DateTime.Now),
                 new Image("i12", "p6.jpg", true)
             ),
@@ -260,8 +194,10 @@ public class PropertyGetAllUseCaseTests
                 "Property 7",
                 "Address 7",
                 100000,
+                "Description",
                 "CODE7",
                 2023,
+                200,
                 new Owner("o7", "Owner 7", "OA7", new Image("i13", "o7.jpg", true), DateTime.Now),
                 new Image("i14", "p7.jpg", true)
             ),
@@ -284,54 +220,6 @@ public class PropertyGetAllUseCaseTests
     }
 
     [Test]
-    public async Task Invoke_WithCodeInternalFilter_ShouldPassCorrectFilter()
-    {
-        // Arrange
-        var filter = new PropertyFilter()
-        {
-            Name = null,
-            Address = null,
-            MinPrice = null,
-            MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = "PROP001",
-            PageNumber = 1,
-            PageSize = 10,
-            Skip = 0,
-            SortBy = null,
-            SortDirection = "asc",
-        };
-
-        var properties = new List<Property>
-        {
-            new Property(
-                "id1",
-                "Property",
-                "Address",
-                100000,
-                "PROP001",
-                2023,
-                new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
-                new Image("i2", "p.jpg", true)
-            ),
-        };
-
-        var expectedResponse = new PaginatedResponse<Property>(properties, 1, 1, 10);
-
-        _propertyGatewayMock
-            .Setup(x => x.GetAll(It.Is<PropertyFilter>(f => f.CodeInternal == "PROP001")))
-            .ReturnsAsync(expectedResponse);
-
-        // Act
-        var result = await _useCase.Invoke(filter);
-
-        // Assert
-        result.Items.Should().HaveCount(1);
-        result.Items[0].CodeInternal.Should().Be("PROP001");
-    }
-
-    [Test]
     public async Task Invoke_WithAddressFilter_ShouldPassCorrectFilter()
     {
         // Arrange
@@ -341,14 +229,8 @@ public class PropertyGetAllUseCaseTests
             Address = "Beach",
             MinPrice = null,
             MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
             PageNumber = 1,
             PageSize = 10,
-            Skip = 0,
-            SortBy = null,
-            SortDirection = "asc",
         };
 
         var properties = new List<Property>
@@ -358,8 +240,10 @@ public class PropertyGetAllUseCaseTests
                 "Beach House",
                 "123 Beach Rd",
                 300000,
+                "Description",
                 "CODE1",
                 2023,
+                200,
                 new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
                 new Image("i2", "p.jpg", true)
             ),
@@ -377,63 +261,5 @@ public class PropertyGetAllUseCaseTests
         // Assert
         result.Items.Should().HaveCount(1);
         result.Items[0].Address.Should().Contain("Beach");
-    }
-
-    [Test]
-    public async Task Invoke_WithDescendingSortDirection_ShouldPassCorrectFilter()
-    {
-        // Arrange
-        var filter = new PropertyFilter()
-        {
-            Name = null,
-            Address = null,
-            MinPrice = null,
-            MaxPrice = null,
-            MinYear = null,
-            MaxYear = null,
-            CodeInternal = null,
-            PageNumber = 1,
-            PageSize = 10,
-            Skip = 0,
-            SortBy = "Price",
-            SortDirection = "desc",
-        };
-
-        var properties = new List<Property>
-        {
-            new Property(
-                "id1",
-                "Expensive",
-                "Address",
-                500000,
-                "CODE1",
-                2023,
-                new Owner("o1", "Owner", "OA", new Image("i1", "o.jpg", true), DateTime.Now),
-                new Image("i2", "p.jpg", true)
-            ),
-            new Property(
-                "id2",
-                "Cheap",
-                "Address",
-                100000,
-                "CODE2",
-                2023,
-                new Owner("o2", "Owner", "OA", new Image("i3", "o.jpg", true), DateTime.Now),
-                new Image("i4", "p.jpg", true)
-            ),
-        };
-
-        var expectedResponse = new PaginatedResponse<Property>(properties, 2, 1, 10);
-
-        _propertyGatewayMock
-            .Setup(x => x.GetAll(It.Is<PropertyFilter>(f => f.SortDirection == "desc")))
-            .ReturnsAsync(expectedResponse);
-
-        // Act
-        var result = await _useCase.Invoke(filter);
-
-        // Assert
-        result.Items.Should().HaveCount(2);
-        result.Items[0].Price.Should().BeGreaterThan(result.Items[1].Price);
     }
 }
