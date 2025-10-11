@@ -139,7 +139,9 @@ technical-test-backend/
 │   ├── Properties-Trace-module/         # Módulo de Trazabilidad
 │   │   ├── domain/
 │   │   │   ├── entities/
-│   │   │   │   └── PropertyTrace.cs
+│   │   │   │   ├── PropertyTrace.cs
+│   │   │   │   ├── CreatePropertyTrace.cs
+│   │   │   │   └── UpdatePropertyTrace.cs
 │   │   │   ├── gateway/
 │   │   │   │   └── ProperttTraceGateway.cs
 │   │   │   └── usecases/
@@ -157,8 +159,35 @@ technical-test-backend/
 │   │   └── application/
 │   │       ├── Controllers/
 │   │       │   └── PropertyTraceController.cs
+│   │       ├── Dto/
+│   │       │   ├── CreatePropertyTraceDto.cs
+│   │       │   ├── PropertyTraceDto.cs
+│   │       │   └── UpdatePropertyTraceDto.cs
 │   │       └── Mappings/
 │   │           └── PropertyTraceProfile.cs
+│   │
+│   ├── Seeds-module/                    # Módulo de Generación de Datos
+│   │   ├── domain/
+│   │   │   ├── entities/
+│   │   │   │   ├── SeedRequest.cs
+│   │   │   │   └── SeedResponse.cs
+│   │   │   ├── constants/
+│   │   │   │   └── PropertyDescriptions.cs
+│   │   │   ├── gateway/
+│   │   │   │   └── SeedGateway.cs
+│   │   │   └── usecases/
+│   │   │       └── Seed-Generate.cs
+│   │   ├── infrastructure/
+│   │   │   └── services/
+│   │   │       └── Seed-Service.cs
+│   │   └── application/
+│   │       ├── Controllers/
+│   │       │   └── SeedController.cs
+│   │       ├── Dto/
+│   │       │   ├── SeedRequestDto.cs
+│   │       │   └── SeedResponseDto.cs
+│   │       └── Mappings/
+│   │           └── SeedProfile.cs
 │   │
 │   ├── Middleware/                      # Middleware personalizado
 │   │   └── ExceptionMiddleware.cs       # Manejo global de excepciones
@@ -175,14 +204,41 @@ technical-test-backend/
 │   │   │   ├── Entities/                # Tests de entidades
 │   │   │   └── UseCases/                # Tests de casos de uso
 │   │   ├── Infrastructure/
-│   │   │   └── Mappers/                 # Tests de mappers
+│   │   │   ├── Mappers/                 # Tests de mappers
+│   │   │   └── Services/                # Tests de servicios
 │   │   └── Application/
 │   │       └── Controllers/             # Tests de controllers
 │   ├── Images/
 │   │   ├── Domain/
-│   │   │   ├── (Entities tests)
-│   │   │   └── UseCases/
-│   │   └── Infrastructure/
+│   │   │   ├── Entities/                # Tests de entidades
+│   │   │   └── UseCases/                # Tests de casos de uso
+│   │   ├── Infrastructure/
+│   │   │   ├── mappers/                 # Tests de mappers
+│   │   │   ├── models/                  # Tests de modelos
+│   │   │   └── Services/                # Tests de servicios
+│   │   └── Application/
+│   │       └── Controllers/             # Tests de controllers
+│   ├── PropertiesTrace/
+│   │   ├── Domain/
+│   │   │   ├── Entities/                # Tests de entidades
+│   │   │   └── UseCases/                # Tests de casos de uso
+│   │   ├── Infrastructure/
+│   │   │   ├── Mappers/                 # Tests de mappers
+│   │   │   └── Services/                # Tests de servicios
+│   │   └── Application/
+│   │       ├── Controllers/             # Tests de controllers
+│   │       └── Mappings/                # Tests de mappings
+│   ├── Seeds/
+│   │   ├── Domain/
+│   │   │   ├── Entities/                # Tests de entidades
+│   │   │   ├── Constants/               # Tests de constantes
+│   │   │   └── UseCases/                # Tests de casos de uso
+│   │   ├── Infrastructure/
+│   │   │   └── Services/                # Tests de servicios
+│   │   └── Application/
+│   │       ├── Controllers/             # Tests de controllers
+│   │       ├── Dto/                     # Tests de DTOs
+│   │       └── Mappings/                # Tests de mappings
 │   ├── Common/                          # Tests de componentes comunes
 │   └── Middleware/                      # Tests de middleware
 │
@@ -265,7 +321,7 @@ mongod --dbpath <ruta-a-tu-carpeta-de-datos>
 Desde la raíz del proyecto:
 
 ```bash
-dotnet run --project technical-test-backend
+dotnet run --project technical-test-backend --launch-profile https
 ```
 
 La API estará disponible en:
@@ -392,7 +448,7 @@ services:
 
 ## 🧪 Testing y Cobertura
 
-El proyecto cuenta con **182 tests unitarios** con una cobertura del **~59%** (100% en casos de uso).
+El proyecto cuenta con **241 tests unitarios** con una cobertura del **~65%** (100% en casos de uso del dominio).
 
 ### Ejecutar Todos los Tests
 
@@ -443,13 +499,15 @@ open coverage-report/index.html
 
 ### Estadísticas de Tests
 
-| Módulo         | Tests   | Cobertura        |
-| -------------- | ------- | ---------------- |
-| **Properties** | 61      | 100% (use cases) |
-| **Images**     | 62      | 100% (use cases) |
-| **Common**     | 43      | 100%             |
-| **Middleware** | 16      | 100%             |
-| **TOTAL**      | **182** | **~59%**         |
+| Módulo               | Tests   | Cobertura        |
+| -------------------- | ------- | ---------------- |
+| **Properties**       | 61      | 100% (use cases) |
+| **Images**           | 62      | 100% (use cases) |
+| **Properties Trace** | 59      | 100% (use cases) |
+| **Seeds**            | 40      | 100% (use cases) |
+| **Common**           | 43      | 100%             |
+| **Middleware**       | 16      | 100%             |
+| **TOTAL**            | **241** | **~65%**         |
 
 ### Tecnologías de Testing
 
@@ -499,19 +557,22 @@ Para más detalles sobre la estructura de tests, consulta [ESTRUCTURA_TESTS.md](
 #### Ejemplo de Filtros y Paginación
 
 ```http
-GET /api/Property?page=1&pageSize=10&minPrice=100000&maxPrice=500000&city=Bogotá
+GET /api/Property?pageNumber=1&pageSize=10&minPrice=100000000&maxPrice=500000000&name=Casa
 ```
 
 **Parámetros de filtro disponibles:**
 
-- `page`: Número de página (default: 1)
-- `pageSize`: Elementos por página (default: 10)
+- `pageNumber`: Número de página (default: 1)
+- `pageSize`: Elementos por página (default: 10, máximo: 100)
+- `name`: Nombre de la propiedad (búsqueda parcial)
+- `address`: Dirección (búsqueda parcial)
 - `minPrice`: Precio mínimo
 - `maxPrice`: Precio máximo
 - `minYear`: Año de construcción mínimo
 - `maxYear`: Año de construcción máximo
-- `city`: Ciudad
-- `state`: Estado/Departamento
+- `codeInternal`: Código interno (búsqueda parcial)
+- `sortBy`: Campo de ordenamiento (default: "Name")
+- `sortDirection`: Dirección del ordenamiento - "asc" o "desc" (default: "asc")
 
 ### Property Traces (Trazabilidad)
 
@@ -521,6 +582,33 @@ GET /api/Property?page=1&pageSize=10&minPrice=100000&maxPrice=500000&city=Bogot�
 | POST   | `/api/PropertyTrace`      | Crear registro de trazabilidad        |
 | PUT    | `/api/PropertyTrace/{id}` | Actualizar registro de trazabilidad   |
 | DELETE | `/api/PropertyTrace/{id}` | Eliminar registro de trazabilidad     |
+
+### Seeds (Generación de Datos de Prueba)
+
+| Método | Endpoint    | Descripción                               |
+| ------ | ----------- | ----------------------------------------- |
+| POST   | `/api/Seed` | Generar propiedades de prueba (máx. 1000) |
+
+**Ejemplo de uso:**
+
+```json
+POST /api/Seed
+{
+  "count": 50
+}
+```
+
+**Respuesta:**
+
+```json
+{
+  "status": "success",
+  "data": {
+    "propertiesCreated": 50,
+    "message": "50 properties generated successfully"
+  }
+}
+```
 
 ### Formato de Respuesta Estándar
 
@@ -628,8 +716,8 @@ Para respuestas paginadas:
 ## 📖 Documentación Adicional
 
 - **[ESTRUCTURA_TESTS.md](ESTRUCTURA_TESTS.md)**: Documentación completa de la estructura de tests
-- **[PAGINACION_Y_FILTROS.md](technical-test-backend/PAGINACION_Y_FILTROS.md)**: Guía detallada de paginación y filtros
-- **[DIAGRAMA_FLUJO.md](technical-test-backend/DIAGRAMA_FLUJO.md)**: Diagramas de flujo de la aplicación
+- **[PAGINACION_Y_FILTROS.md](PAGINACION_Y_FILTROS.md)**: Guía detallada de paginación y filtros
+- **[Seeds Module Documentation](technical-test-backend/Seeds-module/README.md)**: Documentación del módulo de generación de datos
 
 ---
 

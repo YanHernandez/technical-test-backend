@@ -285,7 +285,7 @@ Desktop.ini
 ## wwwroot compiled files (if using frontend build tools)
 wwwroot/dist/
 wwwroot/lib/
-wwwroot
+wwwroot/images/
 
 ## Logs
 logs/
