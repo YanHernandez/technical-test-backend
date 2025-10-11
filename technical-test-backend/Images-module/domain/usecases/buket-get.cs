@@ -9,7 +9,7 @@ public class BuketGetUseCase
         _buketGateway = buketGateway;
     }
 
-    public Task<byte[]> Invoke(string path)
+    public virtual Task<byte[]> Invoke(string path)
     {
         return _buketGateway.Get(path);
     }
